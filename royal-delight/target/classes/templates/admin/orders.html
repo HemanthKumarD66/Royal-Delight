@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Manage Orders - Royal Delight</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+    <header class="admin-header">
+        <h1>👑 Royal Delight Admin</h1>
+        <nav class="admin-nav">
+            <a href="/admin">Dashboard</a>
+            <a href="/admin/products">Products</a>
+            <a href="/admin/orders" class="active">Orders</a>
+            <a href="/">Back to Store</a>
+        </nav>
+    </header>
+
+    <div class="admin-container">
+        <div class="admin-card">
+            <h2>📋 All Orders</h2>
+            <div id="ordersTable"></div>
+        </div>
+    </div>
+
+    <script src="/js/admin.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', loadOrders);
+    </script>
+</body>
+</html>

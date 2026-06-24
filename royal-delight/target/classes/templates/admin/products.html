@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Manage Products - Royal Delight</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+    <header class="admin-header">
+        <h1>👑 Royal Delight Admin</h1>
+        <nav class="admin-nav">
+            <a href="/admin">Dashboard</a>
+            <a href="/admin/products" class="active">Products</a>
+            <a href="/admin/orders">Orders</a>
+            <a href="/">Back to Store</a>
+        </nav>
+    </header>
+
+    <div class="admin-container">
+        <div class="admin-card">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:20px;">
+                <h2>📦 Manage Products</h2>
+                <button class="admin-btn btn-add" onclick="openProductModal()">+ Add Product</button>
+            </div>
+            <div id="productsTable"></div>
+        </div>
+    </div>
+
+    <div class="modal-overlay" id="productModal">
+        <div class="modal-content">
+            <h2 id="modalTitle">Add Product</h2>
+            <form id="productForm" onsubmit="saveProduct(event)">
+                <div class="form-group">
+                    <label class="form-label">Product Name *</label>
+                    <input type="text" class="form-input" id="prodName" required>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Description</label>
+                    <textarea class="form-input" id="prodDesc" rows="2"></textarea>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Price (₹) *</label>
+                    <input type="number" class="form-input" id="prodPrice" step="0.01" required>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Delivery Price (₹)</label>
+                    <input type="number" class="form-input" id="prodDelivery" step="0.01">
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Category</label>
+                    <input type="text" class="form-input" id="prodCategory" placeholder="e.g., Main Course, Dessert">
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Image URL</label>
+                    <input type="text" class="form-input" id="prodImage" placeholder="https://...">
+                </div>
+                <button type="submit" class="order-btn">Save Product</button>
+                <button type="button" class="admin-btn" onclick="closeModal()" style="background:#666; color:white; margin-top:10px; width:100%;">Cancel</button>
+            </form>
+        </div>
+    </div>
+
+    <script src="/js/admin.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', loadProducts);
+    </script>
+</body>
+</html>

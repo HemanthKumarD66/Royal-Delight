@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Royal Delight - Premium Food Delivery</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+    <header class="main-header">
+        <div class="header-content">
+            <div class="logo-section">
+                <div class="logo-icon">
+                    <span style="color: var(--royal-purple); font-weight: 900; font-size: 1.5rem;">RD</span>
+                </div>
+                <div>
+                    <div class="logo-text">ROYAL DELIGHT</div>
+                    <div class="logo-subtitle">Taste the Royalty</div>
+                </div>
+            </div>
+            <div class="welcome-quote">
+                "Welcome to Royal Delight"
+                <span>"Where Every Bite is a Royal Experience"</span>
+            </div>
+        </div>
+    </header>
+
+    <div class="search-container">
+        <input type="text" class="search-input" id="searchInput" placeholder="Search for your favorite royal dishes..." onkeyup="searchProducts()">
+        <button class="search-btn" onclick="searchProducts()">🔍</button>
+    </div>
+
+	<!-- Category Filter -->
+	    <div class="category-filter" id="categoryFilter">
+	        <button class="category-btn active" onclick="filterByCategory('all')">All</button>
+	        <button class="category-btn" onclick="filterByCategory('Main Course')">Main Course</button>
+	        <button class="category-btn" onclick="filterByCategory('Starter')">Starter</button>
+	        <button class="category-btn" onclick="filterByCategory('Dessert')">Dessert</button>
+	        <button class="category-btn" onclick="filterByCategory('Beverage')">Beverage</button>
+	        <button class="category-btn" onclick="filterByCategory('Combo')">Combo</button>
+	        <button class="category-btn" onclick="filterByCategory('Breakfast')">Breakfast</button>
+	        <button class="category-btn" onclick="filterByCategory('Bread')">Bread</button>
+	    </div>
+		
+    <section class="products-section">
+        <h2 class="section-title">Our Royal Menu</h2>
+        <p class="section-subtitle">Handcrafted with premium ingredients for the royal experience</p>
+        <div class="products-grid" id="productsGrid">
+            <div style="text-align:center; padding:40px;">
+                <div class="loading"></div>
+                <p style="margin-top:15px; color:#666;">Loading royal delicacies...</p>
+            </div>
+        </div>
+    </section>
+
+    <footer class="main-footer">
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3>📍 Address</h3>
+                <p>123 Royal Avenue, Palace Road<br>Majestic City, MC 500001</p>
+            </div>
+            <div class="footer-section">
+                <h3>📞 Contact</h3>
+                <p>Phone: +91 98765 43210<br>Email: royal@royaldelight.com</p>
+            </div>
+            <div class="footer-section">
+                <h3>📋 Terms & Conditions</h3>
+                <p><a href="#" onclick="alert('Privacy Policy: We protect your data with royal security')">Privacy Policy</a></p>
+                <p><a href="#" onclick="alert('Terms: By ordering, you agree to our royal service terms')">Terms of Service</a></p>
+                <p><a href="#" onclick="alert('Refund Policy: Full refund if not satisfied within 30 mins')">Refund Policy</a></p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            © 2026 Royal Delight. All Rights Reserved. Crafted with ❤️ for Royalty
+        </div>
+    </footer>
+
+    <a href="/cart" class="fixed-cart-btn" id="cartBtn">
+        <span style="font-size: 1.5rem;">🛒</span>
+        <span class="cart-count" id="cartCount">0</span>
+    </a>
+
+    <div class="toast" id="toast">Item added to cart!</div>
+
+    <script src="/js/app.js"></script>
+</body>
+</html>

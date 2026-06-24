@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Order Successful - Royal Delight</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+    <div class="success-container">
+        <div class="success-icon">✓</div>
+        <h1 class="success-title">Order Placed Successfully!</h1>
+        <p class="success-message">Thank you for choosing Royal Delight. Your royal feast is being prepared with love and will be delivered to your doorstep.</p>
+        
+        <div class="order-details-card" id="orderDetails">
+            <div style="text-align:center; padding:20px;">
+                <div class="loading"></div>
+                <p>Loading order details...</p>
+            </div>
+        </div>
+        
+        <a href="/" class="home-btn">← Back to Home</a>
+    </div>
+
+    <script src="/js/app.js"></script>
+    <script>
+        // Inline fallback - runs immediately
+        (function() {
+            console.log('Success page inline script running...');
+            
+            // Wait for app.js to load, then call showOrderSuccess
+            setTimeout(function() {
+                if (typeof showOrderSuccess === 'function') {
+                    console.log('Calling showOrderSuccess from app.js');
+                    showOrderSuccess();
+                } else {
+                    console.log('showOrderSuccess not found, using inline fallback');
+                    showOrderDetailsInline();
+                }
+            }, 100);
+            
+            function showOrderDetailsInline() {
+                try {
+                    const orderData = JSON.parse(localStorage.getItem('lastOrder') || '{}');
+                    const details = document.getElementById('orderDetails');
+                    
+                    if (!details) {
+                        console.error('orderDetails not found');
+                        return;
+                    }
+                    
+                    if (!orderData.id) {
+                        details.innerHTML = '<div style="text-align:center; padding:40px; color:#666;">No order found. Please place an order first.<br><a href="/" style="color:var(--royal-gold);">Go Home</a></div>';
+                        return;
+                    }
+                    
+                    const date = orderData.orderDate ? new Date(orderData.orderDate) : new Date();
+                    const totalAmount = orderData.totalAmount ? parseFloat(orderData.totalAmount).toFixed(2) : '0.00';
+                    
+                    details.innerHTML = `
+                        <h3>🎉 Order Confirmation</h3>
+                        <div class="detail-row">
+                            <span class="detail-label">Order ID</span>
+                            <span class="detail-value">#${orderData.id}</span>
+                        </div>
+                        <div class="detail-row">
+                            <span class="detail-label">Customer Name</span>
+                            <span class="detail-value">${orderData.customerName || '-'}</span>
+                        </div>
+                        <div class="detail-row">
+                            <span class="detail-label">Phone Number</span>
+                            <span class="detail-value">${orderData.phoneNumber || '-'}</span>
+                        </div>
+                        <div class="detail-row">
+                            <span class="detail-label">Delivery Address</span>
+                            <span class="detail-value">${orderData.address || '-'}</span>
+                        </div>
+                        <div class="detail-row">
+                            <span class="detail-label">Order Date</span>
+                            <span class="detail-value">${date.toLocaleString()}</span>
+                        </div>
+                        <div class="detail-row">
+                            <span class="detail-label">Total Amount</span>
+                            <span class="detail-value" style="color:var(--royal-gold-dark); font-size:1.2rem;">₹${totalAmount}</span>
+                        </div>
+                        <div class="detail-row">
+                            <span class="detail-label">Payment Method</span>
+                            <span class="detail-value">Cash on Delivery</span>
+                        </div>
+                        <div class="detail-row">
+                            <span class="detail-label">Status</span>
+                            <span class="detail-value" style="color:var(--royal-green);">✓ ${orderData.orderStatus || 'PLACED'}</span>
+                        </div>
+                    `;
+                    
+                    console.log('Inline order details rendered');
+                } catch (e) {
+                    console.error('Inline render error:', e);
+                }
+            }
+        })();
+    </script>
+</body>
+</html>

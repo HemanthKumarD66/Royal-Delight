@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Your Cart - Royal Delight</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+    <header class="main-header">
+        <div class="header-content">
+            <div class="logo-section">
+                <div class="logo-icon">
+                    <span style="color: var(--royal-purple); font-weight: 900; font-size: 1.5rem;">RD</span>
+                </div>
+                <div class="logo-text">ROYAL DELIGHT</div>
+            </div>
+        </div>
+    </header>
+
+    <div class="cart-container">
+        <h1 class="cart-title">🛒 Your Royal Cart</h1>
+        <div id="cartItems"></div>
+    </div>
+
+    <div class="cart-bottom-bar" id="cartBottomBar" style="display: none;">
+        <div class="total-price">Total: ₹<span id="totalPrice">0.00</span></div>
+        <button class="payment-btn" onclick="goToPayment()">Proceed to Payment →</button>
+    </div>
+
+    <script src="/js/app.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', loadCart);
+    </script>
+</body>
+</html>
